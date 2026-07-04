@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="850" viewBox="0 0 1300 850">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0f172a"/></marker>
+  <style>.title{font:700 34px Inter,Arial;fill:#0f172a}.label{font:700 18px Inter,Arial;fill:#0f172a}.small{font:500 14px Inter,Arial;fill:#334155}.pin{font:700 13px Inter,Arial;fill:#fff}.wire{stroke:#0f172a;stroke-width:3;fill:none;marker-end:url(#arrow)}.box{fill:#e0f2fe;stroke:#0369a1;stroke-width:2;rx:18}.load{fill:#dcfce7;stroke:#16a34a;stroke-width:2;rx:14}.switch{fill:#fef3c7;stroke:#d97706;stroke-width:2;rx:12}.sensor{fill:#fae8ff;stroke:#a21caf;stroke-width:2;rx:14}</style></defs>
+  <rect width="1300" height="850" fill="#f8fafc"/>
+  <text x="55" y="60" class="title">Representative One-Room Hardware Schematic</text>
+  <text x="55" y="92" class="small">ESP32 reads 5 switch inputs and drives 3 light indicators + 2 fan indicators. Real AC loads require relay/isolation.</text>
+
+  <rect class="box" x="520" y="150" width="260" height="470"/>
+  <text x="595" y="190" class="label">ESP32 DevKit</text>
+  <text x="545" y="235" class="pin">GPIO13 IN — Light 1 switch</text>
+  <text x="545" y="265" class="pin">GPIO12 IN — Light 2 switch</text>
+  <text x="545" y="295" class="pin">GPIO14 IN — Light 3 switch</text>
+  <text x="545" y="325" class="pin">GPIO27 IN — Fan 1 switch</text>
+  <text x="545" y="355" class="pin">GPIO26 IN — Fan 2 switch</text>
+  <text x="545" y="410" class="pin">GPIO23 OUT — Light 1 LED</text>
+  <text x="545" y="440" class="pin">GPIO22 OUT — Light 2 LED</text>
+  <text x="545" y="470" class="pin">GPIO21 OUT — Light 3 LED</text>
+  <text x="545" y="500" class="pin">GPIO19 OUT — Fan 1 driver</text>
+  <text x="545" y="530" class="pin">GPIO18 OUT — Fan 2 driver</text>
+  <text x="545" y="585" class="pin">GPIO34 ADC — ACS712 OUT</text>
+
+  <g transform="translate(70,150)">
+    <rect class="switch" x="0" y="60" width="250" height="45"/><text x="22" y="89" class="label">Light 1 Switch → GPIO13</text>
+    <rect class="switch" x="0" y="115" width="250" height="45"/><text x="22" y="144" class="label">Light 2 Switch → GPIO12</text>
+    <rect class="switch" x="0" y="170" width="250" height="45"/><text x="22" y="199" class="label">Light 3 Switch → GPIO14</text>
+    <rect class="switch" x="0" y="225" width="250" height="45"/><text x="22" y="254" class="label">Fan 1 Switch → GPIO27</text>
+    <rect class="switch" x="0" y="280" width="250" height="45"/><text x="22" y="309" class="label">Fan 2 Switch → GPIO26</text>
+    <text x="0" y="370" class="small">Each switch: one side to GND, other side to GPIO input.</text>
+    <text x="0" y="392" class="small">Use INPUT_PULLUP: closed switch = LOW = ON.</text>
+  </g>
+
+  <g transform="translate(950,150)">
+    <rect class="load" x="0" y="60" width="235" height="45"/><text x="25" y="89" class="label">Light 1 LED + 220Ω</text>
+    <rect class="load" x="0" y="115" width="235" height="45"/><text x="25" y="144" class="label">Light 2 LED + 220Ω</text>
+    <rect class="load" x="0" y="170" width="235" height="45"/><text x="25" y="199" class="label">Light 3 LED + 220Ω</text>
+    <rect class="load" x="0" y="235" width="235" height="55"/><text x="25" y="268" class="label">Fan 1 Driver + Motor</text>
+    <rect class="load" x="0" y="305" width="235" height="55"/><text x="25" y="338" class="label">Fan 2 Driver + Motor</text>
+    <rect class="sensor" x="0" y="405" width="235" height="70"/><text x="25" y="435" class="label">Optional ACS712</text><text x="25" y="458" class="small">OUT → GPIO34 ADC</text>
+  </g>
+
+  <path class="wire" d="M320 232 H520"/><path class="wire" d="M320 287 H520"/><path class="wire" d="M320 342 H520"/><path class="wire" d="M320 397 H520"/><path class="wire" d="M320 452 H520"/>
+  <path class="wire" d="M780 558 H950"/><path class="wire" d="M780 588 H950"/>
+  <path class="wire" d="M780 410 H950"/><path class="wire" d="M780 440 H950"/><path class="wire" d="M780 470 H950"/>
+  <path class="wire" d="M950 590 H780"/>
+
+  <rect x="80" y="700" width="1140" height="72" rx="20" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+  <text x="115" y="735" class="label">Electrical reasoning:</text><text x="300" y="735" class="small">ESP32 controls/senses low-voltage signals only. Real lights/fans need relay modules, optocouplers, current sensors, and proper isolation.</text>
+</svg>

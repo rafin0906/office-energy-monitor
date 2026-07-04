@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="760" viewBox="0 0 1300 760">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f2a4d"/><stop offset="1" stop-color="#06111f"/></linearGradient>
+    <linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset="1" stop-color="#0f172a"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7dd3fc"/></marker>
+    <style>
+      .title{font:700 34px Inter,Arial;fill:#e0f2fe}.label{font:700 20px Inter,Arial;fill:#fff}.small{font:500 15px Inter,Arial;fill:#bfdbfe}.box{fill:url(#box);stroke:#38bdf8;stroke-width:2;rx:22}.green{stroke:#34d399}.warn{stroke:#fbbf24}.line{stroke:#7dd3fc;stroke-width:4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1300" height="760" fill="url(#bg)"/>
+  <text x="60" y="65" class="title">Office Energy Monitor — High-Level System Diagram</text>
+
+  <rect class="box" x="70" y="150" width="230" height="130"/>
+  <text x="95" y="195" class="label">Simulated Office</text><text x="95" y="225" class="small">3 rooms</text><text x="95" y="250" class="small">2 fans + 3 lights each</text>
+
+  <rect class="box" x="380" y="150" width="230" height="130"/>
+  <text x="408" y="190" class="label">Device Simulator</text><text x="408" y="222" class="small">dynamic dummy data</text><text x="408" y="248" class="small">status + watts + timestamps</text>
+
+  <rect class="box green" x="690" y="120" width="270" height="190"/>
+  <text x="730" y="165" class="label">FastAPI Backend</text><text x="730" y="198" class="small">single source of truth</text><text x="730" y="226" class="small">DeviceService</text><text x="730" y="252" class="small">UsageService</text><text x="730" y="278" class="small">AlertService</text>
+
+  <rect class="box" x="1040" y="95" width="210" height="130"/>
+  <text x="1072" y="142" class="label">React Dashboard</text><text x="1072" y="174" class="small">WebSocket live UI</text><text x="1072" y="200" class="small">map + alerts</text>
+
+  <rect class="box" x="1040" y="310" width="210" height="135"/>
+  <text x="1072" y="356" class="label">Discord Bot</text><text x="1072" y="388" class="small">!status !room !usage</text><text x="1072" y="414" class="small">REST API calls</text>
+
+  <rect class="box warn" x="690" y="500" width="270" height="130"/>
+  <text x="730" y="548" class="label">AI Response Layer</text><text x="730" y="580" class="small">friendly wording only</text><text x="730" y="606" class="small">never invents values</text>
+
+  <path class="line" d="M300 215 H380"/><path class="line" d="M610 215 H690"/>
+  <path class="line" d="M960 180 C995 175 1005 165 1040 160"/>
+  <path class="line" d="M960 245 C1005 260 1010 330 1040 365"/>
+  <path class="line" d="M1040 390 C990 440 970 520 960 555"/>
+  <path class="line" d="M825 500 V310"/>
+
+  <rect x="90" y="650" width="1120" height="55" rx="18" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.2)"/>
+  <text x="125" y="685" class="small">Information flow: device state → simulator → backend services → WebSocket dashboard updates + Discord command replies + proactive alert messages.</text>
+</svg>
